@@ -1,0 +1,25 @@
+name: project-ci
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  project-ci:
+    name: project-ci
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Print manifest summary
+        env:
+          GATE_NAME: project-ci
+        run: |
+          echo "Autopilot ${GATE_NAME:-project-ci} merge gate"
+          echo "Lifecycle phase: verify-ready"
+          echo "Project type: new-repository-from-documents"
+          test -f .autopilot/project-manifest.json
+          cat .autopilot/project-manifest.json

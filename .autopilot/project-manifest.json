@@ -1,0 +1,37 @@
+﻿{
+  "schemaVersion": "1",
+  "generatedAt": "2026-05-12T01:08:12.9574347\u002B00:00",
+  "projectType": "new-repository-from-documents",
+  "mode": "new-repository-from-documents",
+  "lifecyclePhase": "verify-ready",
+  "manifestLifecycleState": "generated-local",
+  "ciContractState": "generated-local",
+  "mergeGateName": "project-ci",
+  "ciContractVersion": "2",
+  "ciContractChecksum": "657089e8dd05eea139563fd6e39b91b0c491aa816944e16729706db09f7978fc",
+  "requiredRemoteChecks": [
+    "project-ci"
+  ],
+  "modules": [],
+  "checks": [
+    {
+      "checkKey": "project-ci",
+      "name": "project-ci",
+      "required": true,
+      "source": "bootstrap",
+      "commandHint": "Validate project manifest and execute module-aware CI steps.",
+      "moduleKeys": [],
+      "applicabilityRule": "active",
+      "executorType": "github-actions",
+      "evidenceType": "workflow-run",
+      "severityOnFailure": "blocking"
+    }
+  ],
+  "governance": {
+    "mergeGateName": "project-ci",
+    "waitForRemoteChecksBeforeCompletion": true,
+    "markDoneOnlyAfterMerge": true,
+    "allowMergeWithoutRequiredChecks": false,
+    "governanceMode": "strict-governance"
+  }
+}
